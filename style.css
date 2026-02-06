@@ -1,0 +1,622 @@
+/* =========================================================
+   CodeRetro — Retro Neon Terminal Theme
+   Fonts: Press Start 2P (pixel), VT323 (terminal)
+   ========================================================= */
+
+:root {
+  --bg: #06070a;
+  --panel: rgba(10, 14, 20, 0.72);
+  --text: #c7ffe1;
+  --muted: rgba(199, 255, 225, 0.75);
+
+  --neonA: #2dffb7; /* green */
+  --neonB: #45a7ff; /* blue */
+  --danger: #ff4df0;
+
+  --border: rgba(69, 167, 255, 0.35);
+  --shadow: 0 0 20px rgba(69, 167, 255, 0.14);
+
+  --radius: 14px;
+  --max: 1100px;
+}
+
+/* Optional alternate "glow mode" (still dark, just more neon) */
+:root.glow {
+  --border: rgba(45, 255, 183, 0.45);
+  --shadow: 0 0 28px rgba(45, 255, 183, 0.18);
+}
+
+/* Base reset */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(
+      1200px 700px at 20% -10%,
+      rgba(69, 167, 255, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 90% 10%,
+      rgba(45, 255, 183, 0.12),
+      transparent 55%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family:
+    "VT323", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+/* Scanline + subtle noise look (CSS-only, minimal) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 2px,
+    transparent 6px
+  );
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Accessibility: skip link */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 10px;
+}
+.skip-link:focus {
+  left: 12px;
+  z-index: 9999;
+}
+
+/* Container */
+.container {
+  width: min(var(--max), calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 64px 0;
+}
+.section-header {
+  margin-bottom: 22px;
+}
+.section-title {
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(69, 167, 255, 0.35);
+}
+.section-subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(5, 7, 10, 0.72);
+  border-bottom: 1px solid rgba(69, 167, 255, 0.22);
+}
+.header-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark {
+  color: var(--neonB);
+  text-shadow: 0 0 14px rgba(69, 167, 255, 0.5);
+  font-size: 26px;
+}
+.brand-name {
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--neonA);
+  text-shadow: 0 0 16px rgba(45, 255, 183, 0.45);
+}
+.brand-sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-link {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text);
+  text-shadow: 0 0 10px rgba(45, 255, 183, 0.15);
+  animation: neonGlow 3.8s ease-in-out infinite;
+}
+.nav-link:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+}
+
+.mode-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+.mode-toggle:hover {
+  box-shadow: var(--shadow);
+}
+.mode-text {
+  font-size: 18px;
+}
+
+/* Focus styles (keyboard navigation) */
+:focus-visible {
+  outline: 2px solid var(--neonB);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Two-column header on wider screens */
+@media (min-width: 820px) {
+  .header-grid {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .brand-sub {
+    max-width: 520px;
+  }
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  padding-top: 52px;
+}
+.hero-inner {
+  display: grid;
+  gap: 18px;
+}
+
+.hero-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Little "grid" vibe reminiscent of early web / CRT */
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(69, 167, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 255, 183, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--neonB);
+  text-shadow: 0 0 12px rgba(69, 167, 255, 0.45);
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--neonA);
+  text-shadow: 0 0 18px rgba(45, 255, 183, 0.4);
+}
+
+.hero-tagline {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 24px;
+}
+.prompt {
+  color: rgba(69, 167, 255, 0.95);
+  margin-right: 8px;
+}
+
+/* Cursor blink animation (required) */
+.cursor {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--neonA);
+  animation: blink 1.05s steps(1, end) infinite;
+  text-shadow: 0 0 12px rgba(45, 255, 183, 0.45);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    border-color 120ms ease;
+  animation: neonGlow 4.5s ease-in-out infinite;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.btn:active {
+  transform: translateY(0px);
+}
+
+.btn.primary {
+  border-color: rgba(45, 255, 183, 0.55);
+  box-shadow: 0 0 18px rgba(45, 255, 183, 0.18);
+}
+.btn.ghost {
+  border-color: rgba(69, 167, 255, 0.45);
+  box-shadow: 0 0 18px rgba(69, 167, 255, 0.12);
+}
+
+/* Mini stats */
+.hero-stats {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  position: relative;
+  z-index: 1; /* above hero-panel::after */
+}
+.hero-stats li {
+  border: 1px dashed rgba(199, 255, 225, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.stat-label {
+  display: block;
+  color: var(--muted);
+  font-size: 18px;
+}
+.stat-value {
+  display: block;
+  color: var(--text);
+  font-size: 24px;
+}
+
+/* =========================================================
+   Features & Projects
+   ========================================================= */
+.grid-3 {
+  display: grid;
+  gap: 14px;
+}
+
+.feature-card,
+.project-card {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    box-shadow 140ms ease,
+    transform 140ms ease,
+    border-color 140ms ease;
+}
+
+.feature-card:hover,
+.project-card:hover {
+  box-shadow: var(--shadow);
+  border-color: rgba(45, 255, 183, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Icons */
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(69, 167, 255, 0.35);
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  box-shadow: 0 0 16px rgba(69, 167, 255, 0.1);
+}
+.icon svg {
+  width: 26px;
+  height: 26px;
+  fill: rgba(45, 255, 183, 0.95);
+  filter: drop-shadow(0 0 10px rgba(45, 255, 183, 0.25));
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.card-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Projects grid */
+.projects-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.card-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+/* Link glow animation (required) */
+.link {
+  position: relative;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: rgba(69, 167, 255, 0.95);
+  text-shadow: 0 0 10px rgba(69, 167, 255, 0.2);
+  animation: neonGlow 4.2s ease-in-out infinite;
+}
+.link:hover {
+  border-color: rgba(69, 167, 255, 0.45);
+  box-shadow: 0 0 18px rgba(69, 167, 255, 0.12);
+}
+
+/* =========================================================
+   Contact form
+   ========================================================= */
+.contact-form {
+  max-width: 720px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+label {
+  font-family: "Press Start 2P", system-ui, sans-serif;
+  font-size: 11px;
+  color: rgba(199, 255, 225, 0.95);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(45, 255, 183, 0.35);
+  background: rgba(5, 7, 10, 0.65);
+  color: var(--text);
+  font-family: "VT323", ui-monospace, monospace;
+  font-size: 22px;
+  outline: none;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgba(199, 255, 225, 0.45);
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(69, 167, 255, 0.75);
+  box-shadow: 0 0 18px rgba(69, 167, 255, 0.18);
+}
+
+/* Submit hover changes color (required) */
+.contact-form .btn.primary:hover {
+  border-color: rgba(255, 77, 240, 0.6);
+  box-shadow: 0 0 22px rgba(255, 77, 240, 0.18);
+}
+
+.form-hint {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid rgba(69, 167, 255, 0.22);
+  padding: 22px 0;
+  background: rgba(0, 0, 0, 0.12);
+}
+.footer-grid {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+}
+.footer-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.social {
+  display: inline-flex;
+  gap: 12px;
+}
+.social-link {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    box-shadow 140ms ease,
+    transform 140ms ease,
+    border-color 140ms ease;
+}
+.social-link:hover {
+  border-color: rgba(45, 255, 183, 0.55);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.social-link svg {
+  width: 22px;
+  height: 22px;
+  fill: rgba(69, 167, 255, 0.95);
+  filter: drop-shadow(0 0 10px rgba(69, 167, 255, 0.25));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   Responsive: Mobile-first + collapse below 600px (required)
+   ========================================================= */
+@media (min-width: 600px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr auto;
+    justify-content: space-between;
+  }
+}
+
+/* =========================================================
+   Animations (required)
+   ========================================================= */
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Gentle neon pulse for links/buttons */
+@keyframes neonGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(69, 167, 255, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(69, 167, 255, 0.18));
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .btn,
+  .link,
+  .nav-link {
+    animation: none !important;
+  }
+  .btn,
+  .feature-card,
+  .project-card,
+  .social-link {
+    transition: none !important;
+  }
+}
