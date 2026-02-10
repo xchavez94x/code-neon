@@ -1,229 +1,466 @@
 <!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="CodeRetro - A retro 80's terminal experience for modern programmers"
+        />
+        <title>CodeRetro | Retro Terminal for Modern Devs</title>
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CodeRetro — Neon Terminal Landing</title>
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap"
+            rel="stylesheet"
+        />
 
-    <!-- Google Fonts: retro pixel + terminal -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+        <!-- Font Awesome for Icons -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
 
-    <link rel="stylesheet" href="style.css" />
-</head>
+        <!-- Main Stylesheet -->
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- Scanline Effect Overlay -->
+        <div class="scanlines"></div>
+        <div class="crt-glow"></div>
 
-<body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="container header-grid">
-            <div class="brand">
-                <a href="#home" class="brand-link" aria-label="CodeRetro Home">
-                    <span class="brand-mark" aria-hidden="true">▣</span>
-                    <span class="brand-name">CodeRetro</span>
-                </a>
-                <p class="brand-sub">retro dev tools for modern hackers</p>
-            </div>
-
-            <nav class="nav" aria-label="Primary">
-                <a class="nav-link" href="#home">Home</a>
-                <a class="nav-link" href="#about">About</a>
-                <a class="nav-link" href="#projects">Projects</a>
-                <a class="nav-link" href="#contact">Contact</a>
-
-                <button class="mode-toggle" type="button" id="modeToggle" aria-pressed="false">
-                    <span aria-hidden="true">◐</span>
-                    <span class="mode-text">Glow Mode</span>
-                </button>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main">
-        <!-- HERO -->
-        <section id="home" class="section hero">
-            <div class="container hero-inner">
-                <div class="hero-panel" role="region" aria-label="Welcome panel">
-                    <p class="kicker">SYSTEM READY</p>
-                    <h1 class="hero-title">Welcome, Programmer!</h1>
-
-                    <p class="hero-tagline">
-                        <span class="prompt" aria-hidden="true">coder@retro:~$</span>
-                        <span>build fast, ship neon, repeat</span>
-                        <span class="cursor" aria-hidden="true">█</span>
-                    </p>
-
-                    <div class="hero-actions">
-                        <a class="btn primary" href="#projects">Explore Projects</a>
-                        <a class="btn ghost" href="#about">Read the Specs</a>
-                    </div>
-
-                    <ul class="hero-stats" aria-label="Quick stats">
-                        <li><span class="stat-label">Latency</span><span class="stat-value">&lt; 80ms</span></li>
-                        <li><span class="stat-label">Modules</span><span class="stat-value">42</span></li>
-                        <li><span class="stat-label">Community</span><span class="stat-value">∞</span></li>
+        <!-- Header -->
+        <header class="header">
+            <div class="container header-content">
+                <div class="logo">
+                    <span class="logo-bracket">[</span>
+                    <span class="logo-text"
+                        >CODE<span class="logo-accent">RETRO</span></span
+                    >
+                    <span class="logo-bracket">]</span>
+                </div>
+                <nav class="nav" role="navigation" aria-label="Main navigation">
+                    <button
+                        class="nav-toggle"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link">&gt; Home</a></li>
+                        <li>
+                            <a href="#about" class="nav-link">&gt; About</a>
+                        </li>
+                        <li>
+                            <a href="#projects" class="nav-link"
+                                >&gt; Projects</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#contact" class="nav-link">&gt; Contact</a>
+                        </li>
                     </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section id="home" class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">
+                            <span class="title-line">WELCOME,</span>
+                            <span class="title-line title-highlight"
+                                >PROGRAMMER!</span
+                            >
+                        </h1>
+                        <p class="hero-subtitle">
+                            <span class="prompt">&gt;_</span> Building the
+                            future with vintage aesthetics<span class="cursor"
+                                >█</span
+                            >
+                        </p>
+                        <div class="hero-cta">
+                            <a href="#projects" class="btn btn-primary">
+                                <span class="btn-bracket">[</span>
+                                EXPLORE PROJECTS
+                                <span class="btn-bracket">]</span>
+                            </a>
+                            <a href="#about" class="btn btn-secondary">
+                                <span class="btn-bracket">[</span>
+                                LEARN MORE
+                                <span class="btn-bracket">]</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-ascii">
+                        <pre class="ascii-art">
+    ╔═══════════════════════╗
+    ║  SYSTEM INITIALIZED   ║
+    ║  >> READY TO CODE <<  ║
+    ║                       ║
+    ║  ┌─────────────────┐  ║
+    ║  │ █████████░░░░░░ │  ║
+    ║  │ LOADING... 100% │  ║
+    ║  └─────────────────┘  ║
+    ╚═══════════════════════╝
+                    </pre
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <!-- About / Features Section -->
+            <section id="about" class="features">
+                <div class="container">
+                    <h2 class="section-title">
+                        <span class="title-bracket">&lt;</span
+                        >SYSTEM_FEATURES<span class="title-bracket">/&gt;</span>
+                    </h2>
+                    <div class="features-grid">
+                        <!-- Feature 1: Fast -->
+                        <article class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3 class="feature-title">&gt; LIGHTNING_FAST</h3>
+                            <p class="feature-description">
+                                Optimized for speed. Zero bloat. Pure
+                                efficiency. Code executes at light speed with
+                                minimal overhead.
+                            </p>
+                            <div class="feature-stat">
+                                <span class="stat-value">0.003</span>
+                                <span class="stat-label">ms response</span>
+                            </div>
+                        </article>
+
+                        <!-- Feature 2: Modular -->
+                        <article class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <h3 class="feature-title">&gt; MODULAR_DESIGN</h3>
+                            <p class="feature-description">
+                                Build with reusable components. Plug and play
+                                architecture. Scale from prototype to production
+                                seamlessly.
+                            </p>
+                            <div class="feature-stat">
+                                <span class="stat-value">∞</span>
+                                <span class="stat-label">combinations</span>
+                            </div>
+                        </article>
+
+                        <!-- Feature 3: Community -->
+                        <article class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="feature-title">&gt; COMMUNITY_DRIVEN</h3>
+                            <p class="feature-description">
+                                Join thousands of retro-futurist developers.
+                                Open source. Always evolving. Built by hackers,
+                                for hackers.
+                            </p>
+                            <div class="feature-stat">
+                                <span class="stat-value">10K+</span>
+                                <span class="stat-label">active users</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Showcase -->
+            <section id="projects" class="projects">
+                <div class="container">
+                    <h2 class="section-title">
+                        <span class="title-bracket">&lt;</span
+                        >ACTIVE_PROJECTS<span class="title-bracket">/&gt;</span>
+                    </h2>
+                    <div class="projects-grid">
+                        <!-- Project 1 -->
+                        <article class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">TERMINAL.SH</h3>
+                                <span class="project-status">[STABLE]</span>
+                            </div>
+                            <p class="project-description">
+                                A fully-featured web-based terminal emulator
+                                with retro aesthetics. Supports bash, zsh, and
+                                custom themes. SSH integration included.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">WebSocket</span>
+                                <span class="tag">Node.js</span>
+                            </div>
+                            <div class="project-links">
+                                <a
+                                    href="#"
+                                    class="project-link"
+                                    aria-label="View Terminal.sh live demo"
+                                >
+                                    <i class="fas fa-external-link-alt"></i>
+                                    LIVE DEMO
+                                </a>
+                                <a
+                                    href="#"
+                                    class="project-link"
+                                    aria-label="View Terminal.sh on GitHub"
+                                >
+                                    <i class="fab fa-github"></i> GITHUB
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Project 2 -->
+                        <article class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">NEON.CSS</h3>
+                                <span class="project-status project-status-beta"
+                                    >[BETA]</span
+                                >
+                            </div>
+                            <p class="project-description">
+                                Lightweight CSS framework for creating stunning
+                                neon-themed UIs. Includes animations, gradients,
+                                and glow effects out of the box.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">CSS3</span>
+                                <span class="tag">SASS</span>
+                                <span class="tag">Animation</span>
+                            </div>
+                            <div class="project-links">
+                                <a
+                                    href="#"
+                                    class="project-link"
+                                    aria-label="View Neon.css live demo"
+                                >
+                                    <i class="fas fa-external-link-alt"></i>
+                                    LIVE DEMO
+                                </a>
+                                <a
+                                    href="#"
+                                    class="project-link"
+                                    aria-label="View Neon.css on GitHub"
+                                >
+                                    <i class="fab fa-github"></i> GITHUB
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Project 3 -->
+                        <article class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">PIXEL_FONTS</h3>
+                                <span class="project-status">[STABLE]</span>
+                            </div>
+                            <p class="project-description">
+                                Curated collection of 50+ pixelated web fonts
+                                optimized for retro interfaces. Easy CDN
+                                integration and fallback support.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Typography</span>
+                                <span class="tag">Web Fonts</span>
+                                <span class="tag">Design</span>
+                            </div>
+                            <div class="project-links">
+                                <a
+                                    href="#"
+                                    class="project-link"
+                                    aria-label="View Pixel_Fonts live demo"
+                                >
+                                    <i class="fas fa-external-link-alt"></i>
+                                    LIVE DEMO
+                                </a>
+                                <a
+                                    href="#"
+                                    class="project-link"
+                                    aria-label="View Pixel_Fonts on GitHub"
+                                >
+                                    <i class="fab fa-github"></i> GITHUB
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Project 4 -->
+                        <article class="project-card">
+                            <div class="project-header">
+                                <h3 class="project-title">RETROWAVE_API</h3>
+                                <span
+                                    class="project-status project-status-experimental"
+                                    >[EXPERIMENTAL]</span
+                                >
+                            </div>
+                            <p class="project-description">
+                                REST API for generating procedural retrowave
+                                graphics and animations. Perfect for creating
+                                dynamic 80s-inspired visualizations.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Flask</span>
+                                <span class="tag">Canvas API</span>
+                            </div>
+                            <div class="project-links">
+                                <a
+                                    href="#"
+                                    class="project-link"
+                                    aria-label="View Retrowave_API live demo"
+                                >
+                                    <i class="fas fa-external-link-alt"></i>
+                                    LIVE DEMO
+                                </a>
+                                <a
+                                    href="#"
+                                    class="project-link"
+                                    aria-label="View Retrowave_API on GitHub"
+                                >
+                                    <i class="fab fa-github"></i> GITHUB
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Form Section -->
+            <section id="contact" class="contact">
+                <div class="container">
+                    <h2 class="section-title">
+                        <span class="title-bracket">&lt;</span
+                        >ESTABLISH_CONNECTION<span class="title-bracket"
+                            >/&gt;</span
+                        >
+                    </h2>
+                    <div class="contact-wrapper">
+                        <div class="contact-info">
+                            <h3 class="contact-subtitle">
+                                &gt; TRANSMISSION_PROTOCOL
+                            </h3>
+                            <p class="contact-text">
+                                Ready to collaborate? Send us a message and
+                                we'll respond at terminal velocity. All
+                                transmissions are encrypted.
+                            </p>
+                            <div class="contact-details">
+                                <div class="contact-item">
+                                    <i class="fas fa-terminal"></i>
+                                    <span>Response time: &lt; 24h</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>End-to-end encrypted</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-code"></i>
+                                    <span>Open to collaborations</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form class="contact-form" action="#" method="post">
+                            <div class="form-group">
+                                <label for="name" class="form-label">
+                                    <i class="fas fa-user"></i> NAME_INPUT
+                                </label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    class="form-input"
+                                    placeholder="&gt; Enter your username..."
+                                    required
+                                    aria-required="true"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope"></i>
+                                    EMAIL_ADDRESS
+                                </label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-input"
+                                    placeholder="&gt; user@domain.tld"
+                                    required
+                                    aria-required="true"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">
+                                    <i class="fas fa-comment"></i>
+                                    MESSAGE_BUFFER
+                                </label>
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    class="form-input form-textarea"
+                                    rows="6"
+                                    placeholder="&gt; Type your message here..."
+                                    required
+                                    aria-required="true"
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-submit">
+                                <span class="btn-bracket">[</span>
+                                TRANSMIT MESSAGE
+                                <span class="btn-bracket">]</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container footer-content">
+                <div class="footer-info">
+                    <p class="footer-text">
+                        &copy; 2025 CodeRetro. All rights reserved.
+                        <span class="footer-separator">|</span>
+                        Built with <span class="footer-heart">♥</span> and
+                        Assembly
+                    </p>
+                    <p class="footer-tagline">
+                        &gt; "The future was better in the past"
+                    </p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Discord">
+                        <i class="fab fa-discord"></i>
+                    </a>
                 </div>
             </div>
-        </section>
+        </footer>
 
-        <!-- ABOUT / FEATURES -->
-        <section id="about" class="section">
-            <div class="container">
-                <header class="section-header">
-                    <h2 class="section-title">About / Features</h2>
-                    <p class="section-subtitle">A tiny toolkit for devs who like terminals, neon, and clean builds.</p>
-                </header>
-
-                <div class="grid-3">
-                    <article class="feature-card">
-                        <div class="icon" aria-hidden="true">
-                            <!-- Floppy disk (inline SVG) -->
-                            <svg viewBox="0 0 24 24" role="img" focusable="false">
-                                <path d="M4 3h12l4 4v14H4V3zm2 2v14h12V8.8L14.2 5H6zm2 1h6v5H8V6zm0 9h10v4H8v-4z" />
-                            </svg>
-                        </div>
-                        <h3 class="card-title">Fast</h3>
-                        <p class="card-text">Instant-load UI, minimal JS, and crispy CSS—like booting a classic rig.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="icon" aria-hidden="true">
-                            <!-- Gear -->
-                            <svg viewBox="0 0 24 24" role="img" focusable="false">
-                                <path
-                                    d="M19.4 13a7.8 7.8 0 0 0 .1-1 7.8 7.8 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1l-.3-2.6H10l-.3 2.6a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L5.6 11a7.8 7.8 0 0 0-.1 1 7.8 7.8 0 0 0 .1 1l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.6h4.4l.3-2.6c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4L19.4 13zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" />
-                            </svg>
-                        </div>
-                        <h3 class="card-title">Modular</h3>
-                        <p class="card-text">Drop-in components, predictable classes, and a layout that just works.</p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="icon" aria-hidden="true">
-                            <!-- Chat bubble -->
-                            <svg viewBox="0 0 24 24" role="img" focusable="false">
-                                <path d="M4 4h16v11H7l-3 3V4zm3 5h10v2H7V9zm0-3h10v2H7V6zm0 6h7v2H7v-2z" />
-                            </svg>
-                        </div>
-                        <h3 class="card-title">Community</h3>
-                        <p class="card-text">Share snippets, remix themes, and collaborate with other neon nerds.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section id="projects" class="section">
-            <div class="container">
-                <header class="section-header">
-                    <h2 class="section-title">Projects Showcase</h2>
-                    <p class="section-subtitle">Hover the cards for glow. Pretend the modem sound is playing.</p>
-                </header>
-
-                <div class="projects-grid">
-                    <article class="project-card">
-                        <h3 class="card-title">Neon Notes</h3>
-                        <p class="card-text">A minimalist terminal-themed note app with local storage.</p>
-                        <div class="card-links">
-                            <a class="link" href="#" aria-label="Neon Notes live demo">Live Demo</a>
-                            <a class="link" href="#" aria-label="Neon Notes GitHub repository">GitHub</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <h3 class="card-title">Retro API Monitor</h3>
-                        <p class="card-text">Ping endpoints, track uptime, and render results in CRT style.</p>
-                        <div class="card-links">
-                            <a class="link" href="#" aria-label="Retro API Monitor live demo">Live Demo</a>
-                            <a class="link" href="#" aria-label="Retro API Monitor GitHub repository">GitHub</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <h3 class="card-title">Pixel Portfolio</h3>
-                        <p class="card-text">A one-page dev portfolio with scanlines and keyboard-first nav.</p>
-                        <div class="card-links">
-                            <a class="link" href="#" aria-label="Pixel Portfolio live demo">Live Demo</a>
-                            <a class="link" href="#" aria-label="Pixel Portfolio GitHub repository">GitHub</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <h3 class="card-title">CLI Theme Pack</h3>
-                        <p class="card-text">Copy/paste themes for terminals, editors, and prompt configs.</p>
-                        <div class="card-links">
-                            <a class="link" href="#" aria-label="CLI Theme Pack live demo">Live Demo</a>
-                            <a class="link" href="#" aria-label="CLI Theme Pack GitHub repository">GitHub</a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact" class="section">
-            <div class="container">
-                <header class="section-header">
-                    <h2 class="section-title">Contact</h2>
-                    <p class="section-subtitle">No backend needed—this is a clean placeholder form.</p>
-                </header>
-
-                <form class="contact-form" action="#" method="post">
-                    <div class="field">
-                        <label for="name">Name</label>
-                        <input id="name" name="name" type="text" autocomplete="name" placeholder="Ada Lovelace"
-                            required />
-                    </div>
-
-                    <div class="field">
-                        <label for="email">Email</label>
-                        <input id="email" name="email" type="email" autocomplete="email" placeholder="ada@neon.dev"
-                            required />
-                    </div>
-
-                    <div class="field">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5"
-                            placeholder="Type your message like a terminal log..." required></textarea>
-                    </div>
-
-                    <button class="btn primary" type="submit">Transmit</button>
-                    <p class="form-hint" role="note">Tip: try keyboard navigation—focus styles are enabled.</p>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-grid">
-            <p class="footer-text">© <span id="year"></span> CodeRetro. All bytes reserved.</p>
-
-            <div class="social" aria-label="Social links">
-                <a class="social-link" href="#" aria-label="GitHub">
-                    <!-- GitHub icon (simple SVG) -->
-                    <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
-                        <path
-                            d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1-.9-1.3-.9-1.3-.7-.5.1-.5.1-.5.8.1 1.3.8 1.3.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-2.2-.3-4.5-1.1-4.5-5a4 4 0 0 1 1-2.8 3.7 3.7 0 0 1 .1-2.8s.8-.3 2.8 1a9.7 9.7 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.8a4 4 0 0 1 1 2.8c0 3.9-2.3 4.7-4.5 5 .3.3.6.8.6 1.7v2.5c0 .3.2.6.7.5A10 10 0 0 0 12 2z" />
-                    </svg>
-                    <span class="sr-only">GitHub</span>
-                </a>
-
-                <a class="social-link" href="#" aria-label="LinkedIn">
-                    <!-- LinkedIn icon (simple SVG) -->
-                    <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
-                        <path
-                            d="M4 3.5A2.5 2.5 0 1 1 4 8.5 2.5 2.5 0 0 1 4 3.5zM2.5 21.5h3V9.5h-3v12zM9 9.5h2.9v1.6h.1c.4-.8 1.5-1.7 3.1-1.7 3.3 0 3.9 2.1 3.9 4.9v7.2h-3v-6.4c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3v6.5H9v-12z" />
-                    </svg>
-                    <span class="sr-only">LinkedIn</span>
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js" defer></script>
-</body>
-
+        <!-- JavaScript -->
+        <script src="script.js"></script>
+    </body>
 </html>
